@@ -60,11 +60,12 @@ client.on(Events.ClientReady, async (readyClient) => {
 	} catch (error) {
 		console.error(error);
 	}
-	let [rows] = await pool.query("select value from base where name = 'status'");
-	let status = rows[0].value;
-	client.user.setActivity(status, { type: ActivityType.playing });
+	//let [rows] = await pool.query("select value from base where name = 'status'");
+	//let status = rows[0].value;
+	//client.user.setActivity(status, { type: ActivityType.playing });
 	client.user.setPresence({ status: "idle" });
-	console.log(`Zenu Online\nStatus:${status}`);
+	console.log(`Zenu Online`);
+	//\nStatus:${status}
 });
 //TODO: Carlotta conversion | 146cm
 client.on(Events.InteractionCreate, async (interaction) => {
