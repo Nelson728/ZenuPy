@@ -8,6 +8,7 @@ const { writeFile, readFile } = require("fs").promises;
 const api = require("./Utils/api.cjs");
 const { PrivateFunctionality } = require("./Utils/priv_private.js");
 const { CommandLog, MessageLog, Log } = require("./Utils/logger.mjs");
+const { convert } = require("convert");
 /*-----------------------------
 MySQL
 */ //----------------------------
@@ -106,11 +107,10 @@ client.on(Events.InteractionCreate, async (interaction) => {
 	}
 	if (interaction.commandName === "convert") {
 		await interaction.deferReply().catch(console.error);
-		const { convert } = await import("convert");
 		let carlotta = 145;
 		let unit = interaction.options.getString("unit");
 		let amount = interaction.options.getNumber("amount");
-		let out = convert(amount, unit) / carlotta;
+		let out = convert(amount, unit).to("cm") / carlotta;
 		await interaction.followUp(out);
 	}
 });
