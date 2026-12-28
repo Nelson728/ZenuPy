@@ -8,7 +8,7 @@ const { writeFile, readFile } = require("fs").promises;
 const api = require("./Utils/api.cjs");
 const { PrivateFunctionality } = require("./Utils/priv_private.js");
 const { CommandLog, MessageLog, Log } = require("./Utils/logger.mjs");
-const { convert } = require("convert");
+const convert = require("convert-units");
 /*-----------------------------
 MySQL
 */ //----------------------------
@@ -110,7 +110,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 		let carlotta = 145;
 		let unit = interaction.options.getString("unit");
 		let amount = interaction.options.getNumber("amount");
-		let out = convert(amount, unit).to("cm") / carlotta;
+		let out = convert(amount).from(unit).to("cm") / carlotta;
 		await interaction.followUp(out);
 	}
 });
