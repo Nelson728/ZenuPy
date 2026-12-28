@@ -110,7 +110,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
 		let carlotta = 145;
 		let unit = interaction.options.getString("unit");
 		let amount = interaction.options.getNumber("amount");
-		let out = carlotta / (await convert(amount, unit));
+		let out = convert(amount, unit) / carlotta;
 		await interaction.followUp(out);
 	}
 });
